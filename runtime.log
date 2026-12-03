@@ -1,0 +1,12 @@
+2026-12-03 15:51:01,725 INFO 服务启动: http://127.0.0.1:8765 (onefile=False)
+2026-12-03 15:51:01,741 INFO [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:8765
+2026-12-03 15:51:01,741 INFO [33mPress CTRL+C to quit[0m
+2026-12-03 15:51:03,311 INFO 已打开浏览器: http://127.0.0.1:8765
+2026-12-03 15:51:03,389 INFO 127.0.0.1 - - [03/Dec/2026 15:51:03] "GET / HTTP/1.1" 200 -
+2026-12-03 15:51:03,544 INFO 127.0.0.1 - - [03/Dec/2026 15:51:03] "GET /static/style.css HTTP/1.1" 200 -
+2026-12-03 15:51:03,546 INFO 127.0.0.1 - - [03/Dec/2026 15:51:03] "GET /static/app.js HTTP/1.1" 200 -
+2026-12-03 15:51:03,612 INFO 127.0.0.1 - - [03/Dec/2026 15:51:03] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-12-03 15:51:04,202 INFO 127.0.0.1 - - [03/Dec/2026 15:51:04] "GET /api/stock?code=600519 HTTP/1.1" 200 -
+2026-12-03 15:51:24,885 INFO 127.0.0.1 - - [03/Dec/2026 15:51:24] "GET /api/stock?code=RXRX HTTP/1.1" 200 -
+2026-12-03 15:53:45,917 INFO 127.0.0.1 - - [03/Dec/2026 15:53:45] "GET /api/stock?code=TEM HTTP/1.1" 200 -

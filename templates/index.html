@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>股票多维速览 · 行情 / 财报 / 披露</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">股</div>
+        <div>
+          <h1>股票多维速览</h1>
+          <p>当前行情 · 财报增长趋势 · 近一月重大披露</p>
+        </div>
+      </div>
+      <div class="top-meta"><span class="status-dot"></span>公开数据源 · 本地运行</div>
+    </header>
+
+    <section class="search-panel">
+      <form id="searchForm" class="search-form" autocomplete="off">
+        <input id="codeInput" type="text" placeholder="输入股票代码：600519 / AAPL / 00700" aria-label="股票代码">
+        <button type="submit" id="searchBtn">查询</button>
+      </form>
+      <div class="examples">
+        <span>示例</span>
+        <button class="chip" data-code="600519">600519 贵州茅台</button>
+        <button class="chip" data-code="000001">000001 平安银行</button>
+        <button class="chip" data-code="AAPL">AAPL 苹果</button>
+        <button class="chip" data-code="MSFT">MSFT 微软</button>
+        <button class="chip" data-code="00700">00700 腾讯控股</button>
+        <span class="examples-hint">A 股 6 位 / 美股 ticker / 港股 5 位</span>
+      </div>
+    </section>
+
+    <div id="loading" class="notice hidden">
+      <span class="spinner"></span>正在从公开数据源获取行情、财报与披露信息，通常需要几秒…
+    </div>
+    <div id="errorBox" class="notice error hidden"></div>
+
+    <main id="result" class="hidden">
+      <section class="summary-card">
+        <div class="summary-main">
+          <div class="identity">
+            <div class="symbol-line"><span id="sName">—</span><span id="sCode" class="code">—</span><span id="sMarket" class="badge">—</span></div>
+            <div class="price-line"><span id="sPrice" class="price">—</span><span id="sChange" class="change">—</span></div>
+            <div id="sStatus" class="muted small">—</div>
+          </div>
+          <div class="summary-side">
+            <div class="k-v"><span>数据时间</span><strong id="sTime">—</strong></div>
+            <div class="k-v"><span>抓取时间</span><strong id="sFetch">—</strong></div>
+            <div class="k-v"><span>行情来源</span><strong>腾讯财经行情接口</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card highlights">
+        <h2>要点解读 <span class="sub">基于公开数据的客观归纳</span></h2>
+        <div id="highlightList"></div>
+      </section>
+
+      <section class="card">
+        <div class="section-head">
+          <div>
+            <h2>当前行情</h2>
+            <p id="quoteMeta" class="muted small"></p>
+          </div>
+        </div>
+        <div id="quoteGrid" class="metric-grid"></div>
+        <div id="rangeBox" class="range-box"></div>
+      </section>
+
+      <section class="card">
+        <div class="section-head">
+          <div>
+            <h2>财报情况与增长趋势</h2>
+            <p id="finMeta" class="muted small"></p>
+          </div>
+          <div class="toggle" id="chartToggle">
+            <button data-mode="absolute" class="active">金额趋势</button>
+            <button data-mode="growth">同比增速</button>
+          </div>
+        </div>
+        <div id="chart" class="chart"></div>
+        <div class="table-wrap">
+          <table id="finTable">
+            <thead><tr id="finHead"></tr></thead>
+            <tbody id="finBody"></tbody>
+          </table>
+        </div>
+        <p id="finNote" class="note"></p>
+      </section>
+
+      <section class="card">
+        <div class="section-head">
+          <div>
+            <h2>近一月重大信息披露</h2>
+            <p id="annMeta" class="muted small"></p>
+          </div>
+          <label class="filter"><input type="checkbox" id="majorOnly"> 仅看重大事项</label>
+        </div>
+        <div id="annList" class="ann-list"></div>
+        <p id="annNote" class="note"></p>
+      </section>
+    </main>
+
+    <footer>
+      <p><strong>免责声明</strong>：以上内容基于公开数据和量化分析，仅供参考，不构成投资建议。市场有风险，投资需谨慎。任何投资决策应结合个人风险承受能力、资金状况和投资目标独立判断，必要时咨询持牌专业机构。过往表现不预示未来收益。</p>
+      <p class="muted small">数据来源：行情来自腾讯财经公开接口；A 股财报来自东方财富 F10，公告来自东方财富公告库（原始披露以交易所 / 巨潮资讯网为准）；美股财报与披露来自 SEC EDGAR（一手来源）。第三方接口可能存在延迟、口径差异或中断。</p>
+    </footer>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
